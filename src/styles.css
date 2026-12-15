@@ -1,0 +1,113 @@
+:root{--bg:#06080f;--gold:#ffb703;--red:#ff3b3b;--teal:#12e6c4;--text:#f4f1ea;--mute:#98a0b3;--glass:rgba(255,255,255,.05);--mx:50vw;--my:30vh}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:"Outfit",sans-serif;min-height:100vh;overflow-x:hidden}
+h1,h2,h3,.logo,.btn,.title{font-family:"Bebas Neue",sans-serif;letter-spacing:.04em;font-weight:400}
+a{color:inherit;text-decoration:none}
+main{position:relative;z-index:1;padding:0 5vw 80px}
+
+/* 2D background: cursor spotlight + film grain */
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+.spotlight{position:absolute;inset:0;background:radial-gradient(500px circle at var(--mx) var(--my),rgba(255,183,3,.16),transparent 70%),radial-gradient(900px circle at 90% 100%,rgba(255,59,59,.15),transparent 60%),radial-gradient(800px circle at 0% 0%,rgba(18,230,196,.12),transparent 60%)}
+.grain{position:absolute;inset:0;opacity:.05;background:repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 3px)}
+
+/* Navbar */
+.nav{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;background:rgba(6,8,15,.7);backdrop-filter:blur(14px);border-bottom:1px solid var(--glass)}
+.logo{font-size:2rem}.logo span{color:var(--gold)}
+.nav nav{display:flex;gap:24px;align-items:center}
+.nav a{color:var(--mute);transition:.2s}.nav a:hover,.nav a.active{color:var(--text)}
+.nav a.active{box-shadow:0 2px 0 var(--gold)}
+.pill{background:var(--red);color:#fff;border-radius:99px;font-size:.75rem;padding:2px 8px;margin-left:4px}
+
+/* Buttons */
+.btn{display:inline-block;border:0;cursor:pointer;color:#111;font-size:1.3rem;padding:12px 28px;border-radius:10px;background:linear-gradient(90deg,var(--gold),#ff8a00);box-shadow:0 10px 30px -10px var(--gold);transition:.25s}
+.btn:hover{transform:translateY(-3px) rotate(-1deg)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--mute);box-shadow:none}
+.row{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}
+.link{background:none;border:0;color:var(--red);cursor:pointer;font:inherit;margin-left:12px;text-decoration:underline}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center;min-height:84vh}
+.hero h1{font-size:clamp(3.4rem,9vw,7.4rem);line-height:.92}
+.hero em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--gold);text-shadow:0 0 40px rgba(255,183,3,.4)}
+.hero p{margin-top:20px;color:var(--mute);font-size:1.15rem;line-height:1.6;max-width:500px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chips a{border:1px solid rgba(255,255,255,.18);padding:6px 16px;border-radius:99px;color:var(--mute);transition:.2s}
+.chips a:hover{border-color:var(--teal);color:var(--teal)}
+
+/* 3D carousel */
+.scene{height:440px;perspective:1100px;display:grid;place-items:center}
+.carousel{width:170px;height:240px;position:relative;transform-style:preserve-3d;animation:turn 24s linear infinite}
+.scene:hover .carousel{animation-play-state:paused}
+.frame{position:absolute;inset:0;display:grid;place-items:end center;padding-bottom:16px;border-radius:12px;border:3px solid #111;font:1.6rem "Bebas Neue";letter-spacing:.05em;
+  background:linear-gradient(160deg,hsl(calc(var(--i)*45 + 20),90%,55%),hsl(calc(var(--i)*45 + 300),80%,25%));
+  transform:rotateY(calc(var(--i)*45deg)) translateZ(310px);box-shadow:0 0 0 6px rgba(0,0,0,.6) inset,0 20px 50px -20px #000}
+.frame::before{content:"";position:absolute;inset:0 auto 0 8px;width:8px;background:repeating-linear-gradient(#000 0 10px,transparent 10px 20px);opacity:.6}
+@keyframes turn{to{transform:rotateY(-360deg)}}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:40px}
+.stat{padding:24px;border-radius:18px;background:var(--glass);border:1px solid rgba(255,255,255,.1);border-top:3px solid var(--gold)}
+.stat:nth-child(2){border-top-color:var(--teal)}.stat:nth-child(3){border-top-color:var(--red)}
+.stat h3{font-size:1.6rem}.stat p{color:var(--mute);margin-top:6px;line-height:1.5}
+
+/* Pages */
+.page{max-width:1200px;margin:auto;padding-top:50px}
+.title{font-size:clamp(2.6rem,6vw,4.6rem)}
+.search{width:100%;max-width:620px;margin-top:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:14px;color:var(--text);padding:16px 22px;font:1.1rem "Outfit";outline:none;transition:.2s}
+.search:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(255,183,3,.18)}
+.count{color:var(--mute);margin:18px 0}
+
+/* Movie grid + cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:26px;margin-top:20px}
+.tilt{transition:transform .15s ease-out;will-change:transform}
+.mcard{position:relative;border-radius:16px;overflow:hidden;background:#10131d;border:1px solid rgba(255,255,255,.1);box-shadow:0 20px 40px -24px #000}
+.mcard::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.2),transparent 55%)}
+.mcard img,.noposter{width:100%;aspect-ratio:2/3;object-fit:cover;display:block}
+.noposter{display:grid;place-items:center;font-size:3rem;background:linear-gradient(135deg,#1d2438,#2b1620)}
+.info{padding:12px 14px}.info h4{font-size:1rem;line-height:1.25;font-weight:500}.info span{color:var(--gold);font-size:.85rem}
+.heart{position:absolute;top:10px;right:10px;z-index:2;width:38px;height:38px;border-radius:50%;border:0;cursor:pointer;font-size:1.2rem;background:rgba(0,0,0,.65);color:#fff;transition:.2s}
+.heart:hover{transform:scale(1.2)}.heart.on{color:var(--red);background:#fff}
+
+/* Pagination */
+.pager{display:flex;justify-content:center;gap:8px;margin-top:40px;flex-wrap:wrap}
+.pager button{background:var(--glass);border:1px solid rgba(255,255,255,.15);color:var(--text);padding:10px 16px;border-radius:10px;cursor:pointer;font:500 1rem "Outfit";transition:.2s}
+.pager button:hover:not(:disabled){border-color:var(--teal)}.pager button:disabled{opacity:.35;cursor:not-allowed}
+.pager .cur{background:var(--gold);color:#111;border-color:var(--gold)}
+
+/* Details */
+.back{color:var(--teal)}
+.d-grid{display:grid;grid-template-columns:340px 1fr;gap:50px;margin-top:26px;align-items:start}
+.poster3d{perspective:900px}
+.poster3d img,.poster3d .big{width:100%;border-radius:16px;transform:rotateY(-14deg);transition:.5s;box-shadow:30px 30px 60px -20px #000,0 0 60px -10px rgba(255,183,3,.35)}
+.poster3d:hover img{transform:rotateY(0)}
+.detail h1{font-size:clamp(2.6rem,6vw,4.6rem);line-height:1}
+.meta{color:var(--mute);margin:8px 0}
+.genres{display:flex;gap:8px;flex-wrap:wrap}.genres span{background:rgba(18,230,196,.12);color:var(--teal);padding:4px 14px;border-radius:99px;font-size:.85rem}
+.plot{line-height:1.75;margin:20px 0;color:#d8d5cc;max-width:70ch}
+.facts{list-style:none;display:grid;gap:8px;margin-bottom:22px}.facts li{color:var(--mute)}.facts b{color:var(--text);display:inline-block;width:100px}
+.sub{font-size:1.8rem;margin-bottom:10px}
+.rate{display:grid;grid-template-columns:190px 1fr 70px;gap:14px;align-items:center;margin-bottom:12px;color:var(--mute);font-size:.95rem}
+.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--gold));animation:grow 1s ease-out}
+@keyframes grow{from{width:0!important}}
+.rate b{color:var(--text)}.detail .btn{margin-top:20px}
+
+/* Status */
+.status{text-align:center;padding:70px 20px;color:var(--mute)}.status h3{color:var(--text);font-size:2rem}.status .btn{margin-top:16px}
+.status.err h3{color:var(--red)}
+.reel{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;border:4px solid var(--gold);position:relative;animation:spin 1.2s linear infinite}
+.reel i{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--gold)}
+.reel i:nth-child(1){top:6px;left:21px}.reel i:nth-child(2){bottom:6px;left:21px}.reel i:nth-child(3){top:21px;left:6px}.reel i:nth-child(4){top:21px;right:6px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.center{text-align:center;padding:100px 0}
+
+/* About: 3D clapperboard */
+.stage{height:240px;display:grid;place-items:center;perspective:700px;margin:30px 0}
+.clap{width:240px;transform:rotateY(-25deg) rotateX(12deg);transform-style:preserve-3d;animation:sway 4s ease-in-out infinite alternate}
+.clap .top{height:34px;background:repeating-linear-gradient(115deg,#fff 0 22px,#111 22px 44px);border-radius:6px 6px 0 0;transform-origin:left bottom;animation:clap 2s ease-in-out infinite}
+.clap .bot{height:130px;background:#16181f;border:3px solid #fff;display:grid;place-items:center;font:2.6rem "Bebas Neue";color:var(--gold);letter-spacing:.2em}
+@keyframes clap{0%,55%,100%{transform:rotate(0)}30%{transform:rotate(-24deg)}}
+@keyframes sway{to{transform:rotateY(25deg) rotateX(6deg)}}
+
+@media(max-width:850px){.hero,.d-grid{grid-template-columns:1fr}.d-grid{gap:30px}.rate{grid-template-columns:1fr 1fr}.rate .bar{grid-column:1/-1;order:3}.scene{height:340px}.carousel{transform:scale(.7)}.nav nav{gap:12px;font-size:.9rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
